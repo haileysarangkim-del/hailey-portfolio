@@ -15,7 +15,7 @@ html {
 }
 
 body {
-  background: #eaf4f9;
+  background: #eef3ea;
   color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -166,23 +166,23 @@ body {
   animation: blob-move-1 48s ease-in-out infinite alternate;
 }
 
-/* blue-grey, top right */
+/* sage green, top right */
 .blob-2 {
   width: 62vmax;
   height: 54vmax;
   right: -22vmax;
   top: -28vmax;
-  background: #bcd4e2;
+  background: #b4c7aa;
   animation: blob-move-2 56s ease-in-out infinite alternate;
 }
 
-/* bright sky blue, left middle */
+/* light sage, left middle */
 .blob-3 {
   width: 58vmax;
   height: 56vmax;
   left: -28vmax;
   top: 18vh;
-  background: #c3ecfc;
+  background: #c8dcbf;
   animation: blob-move-3 52s ease-in-out infinite alternate;
 }
 
@@ -196,13 +196,13 @@ body {
   animation: blob-move-4 44s ease-in-out infinite alternate;
 }
 
-/* pale aqua, bottom */
+/* pale sage, bottom */
 .blob-5 {
   width: 70vmax;
   height: 50vmax;
   left: 0;
   bottom: -30vmax;
-  background: #cdeefb;
+  background: #d5e5cd;
   animation: blob-move-5 60s ease-in-out infinite alternate;
 }
 
