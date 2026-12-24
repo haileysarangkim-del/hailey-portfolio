@@ -8,8 +8,11 @@ export default function About() {
         <Row className="gy-4">
           <Col md={4}>
             <h2 className="m-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/about-title.png" alt="About" className="about-title-img" />
+              <span
+                className="about-title-img"
+                role="img"
+                aria-label="About"
+              />
             </h2>
           </Col>
           <Col md={8}>
