@@ -462,10 +462,10 @@ body::after {
   position: relative;
   aspect-ratio: 1 / 1;
   padding: 0;
-  background: #f1ece0;
-  border: 10px solid #d8b98a;
+  background: #fdf5ec;
+  border: 10px solid #a1c191;
   border-radius: 6px;
-  box-shadow: 0 24px 50px rgba(60, 50, 30, 0.25), inset 0 0 0 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 24px 50px rgba(60, 90, 60, 0.25), inset 0 0 0 2px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   container-type: inline-size;
 }
@@ -477,8 +477,8 @@ body::after {
   width: 17%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #8a8a86 0 14%, #2b2b2b 15% 40%, #555 41% 100%);
-  box-shadow: 0 0 0 3px #bdb8ab;
+  background: radial-gradient(circle, #c8dcbf 0 14%, #3a1a28 15% 40%, #8a5a70 41% 100%);
+  box-shadow: 0 0 0 3px #c8dcbf;
 }
 
 .tt-lamp {
@@ -488,8 +488,8 @@ body::after {
   width: 11%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #6a2a14 0 25%, #ffd7a3 60%, #fff2dc 100%);
-  box-shadow: 0 0 14px rgba(255, 190, 120, 0.8);
+  background: radial-gradient(circle, #752446 0 25%, #f2a3bd 60%, #fde3ec 100%);
+  box-shadow: 0 0 14px rgba(220, 90, 139, 0.7);
 }
 
 .tt-buttons {
@@ -504,12 +504,12 @@ body::after {
   width: 18px;
   height: 18px;
   border-radius: 3px;
-  background: #e8e4da;
+  background: #f2a3bd;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .tt-buttons .on {
-  background: #3f9d72;
+  background: #dc5a8b;
 }
 
 .platter {
@@ -526,7 +526,7 @@ body::after {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #2a2a2a 0 6%, #1b1b1b 7% 100%);
+  background: radial-gradient(circle, #3a1a28 0 6%, #22101a 7% 100%);
   box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
 }
 
@@ -536,7 +536,7 @@ body::after {
   border-radius: 50%;
   background:
     conic-gradient(from 20deg, transparent 0 20%, rgba(255, 255, 255, 0.16) 25%, transparent 30% 70%, rgba(255, 255, 255, 0.16) 75%, transparent 80%),
-    repeating-radial-gradient(circle, #111 0 2px, #1d1d1d 3px 4px);
+    repeating-radial-gradient(circle, #1c0d15 0 2px, #2a1220 3px 4px);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
 }
 
@@ -562,7 +562,7 @@ body::after {
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #f1ece0;
+  background: #fdf5ec;
 }
 
 .vinyl-loading {
@@ -613,7 +613,7 @@ body::after {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #222;
+  background: #752446;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
@@ -623,7 +623,7 @@ body::after {
   left: -2px;
   width: 4px;
   height: 58cqw;
-  background: #1d1d1d;
+  background: #752446;
   border-radius: 2px;
   transform-origin: 50% 0;
 }
@@ -635,7 +635,7 @@ body::after {
   width: 14px;
   height: 22px;
   border-radius: 3px;
-  background: #1d1d1d;
+  background: #752446;
 }
 
 .tt-status {
@@ -649,10 +649,10 @@ body::after {
 /* wall of records */
 .wall {
   padding: clamp(0.75rem, 2vw, 1.5rem);
-  background: rgba(255, 255, 255, 0.35);
-  border: 10px solid #d8b98a;
+  background: rgba(253, 245, 236, 0.55);
+  border: 10px solid #a1c191;
   border-radius: 6px;
-  box-shadow: 0 24px 50px rgba(60, 50, 30, 0.2);
+  box-shadow: 0 24px 50px rgba(60, 90, 60, 0.2);
 }
 
 .wall-grid {
@@ -690,7 +690,7 @@ body::after {
   width: 90%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #d8b98a 0 14%, #151515 15% 100%);
+  background: radial-gradient(circle, #dc5a8b 0 14%, #22101a 15% 100%);
   transition: top 0.35s ease;
 }
 
@@ -701,7 +701,7 @@ body::after {
   height: 100%;
   object-fit: cover;
   border-radius: 3px;
-  box-shadow: 0 8px 20px rgba(40, 30, 20, 0.3);
+  box-shadow: 0 8px 20px rgba(117, 36, 70, 0.28);
 }
 
 .sleeve-name {
