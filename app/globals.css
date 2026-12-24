@@ -172,7 +172,7 @@ body {
   height: 54vmax;
   right: -22vmax;
   top: -28vmax;
-  background: #b4c7aa;
+  background: #a1c191;
   animation: blob-move-2 56s ease-in-out infinite alternate;
 }
 
