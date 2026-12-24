@@ -16,17 +16,19 @@ export default function Projects() {
             <Col xs={6} md={4} key={p.title}>
               <Link
                 href={`/projects/${p.slug}`}
-                className="polaroid"
+                className="blob-card"
                 aria-label={p.title}
               >
-                <svg viewBox="0 0 100 100" className="polaroid-star" aria-hidden="true">
-                  <polygon points={STAR} fill="currentColor" className="spin-star" />
-                </svg>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" className="polaroid-photo" />
-                <span className="polaroid-caption">
-                  <span className="polaroid-name">{p.title}</span>
-                  <span className="polaroid-tags">{p.tags.join(" · ")}</span>
+                <span className="blob-figure">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.image} alt="" className="blob-photo" />
+                  <svg viewBox="0 0 100 100" className="blob-star" aria-hidden="true">
+                    <polygon points={STAR} fill="currentColor" className="spin-star" />
+                  </svg>
+                </span>
+                <span className="blob-caption">
+                  <span className="blob-name">{p.title}</span>
+                  <span className="blob-tags">{p.tags.join(" · ")}</span>
                 </span>
               </Link>
             </Col>
