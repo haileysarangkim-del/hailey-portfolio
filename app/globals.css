@@ -439,7 +439,11 @@ body::after {
   scroll-margin-top: 6vh;
 }
 
-/* Record player + wall of records */
+/* Record player + wall of records (hand-drawn, gouache feel) */
+.rough-defs {
+  position: absolute;
+}
+
 .deck {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -453,6 +457,19 @@ body::after {
   }
 }
 
+/* chalky paper grain used on the player body and wall */
+.tt-body::after,
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 1.1 -0.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 /* turntable */
 .turntable {
   position: relative;
@@ -461,62 +478,23 @@ body::after {
 .tt-panel {
   position: relative;
   aspect-ratio: 1 / 1;
-  padding: 0;
-  background: #fdf5ec;
-  border: 10px solid #a1c191;
-  border-radius: 6px;
-  box-shadow: 0 24px 50px rgba(60, 90, 60, 0.25), inset 0 0 0 2px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
   container-type: inline-size;
 }
 
-.tt-speaker {
+.tt-body {
   position: absolute;
-  top: 7%;
-  left: 7%;
-  width: 17%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #c8dcbf 0 14%, #3a1a28 15% 40%, #8a5a70 41% 100%);
-  box-shadow: 0 0 0 3px #c8dcbf;
-}
-
-.tt-lamp {
-  position: absolute;
-  bottom: 22%;
-  left: 8%;
-  width: 11%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #752446 0 25%, #f2a3bd 60%, #fde3ec 100%);
-  box-shadow: 0 0 14px rgba(220, 90, 139, 0.7);
-}
-
-.tt-buttons {
-  position: absolute;
-  bottom: 8%;
-  left: 8%;
-  display: flex;
-  gap: 8px;
-}
-
-.tt-buttons span {
-  width: 18px;
-  height: 18px;
-  border-radius: 3px;
-  background: #f2a3bd;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.tt-buttons .on {
-  background: #dc5a8b;
+  inset: 0 2.5% 2.5% 0;
+  border-radius: 14px 8px 16px 10px;
+  background: #c8dcbf;
+  box-shadow: 0.9cqw 0.9cqw 0 #8aa97b, 2.2cqw 2.2cqw 0 #6f8d63;
+  filter: url(#rough);
 }
 
 .platter {
   position: absolute;
-  top: 50%;
-  left: 46%;
-  width: 68%;
+  top: 47%;
+  left: 40%;
+  width: 70%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
@@ -524,33 +502,52 @@ body::after {
 
 .slipmat {
   position: absolute;
-  inset: 0;
+  inset: -2%;
   border-radius: 50%;
-  background: radial-gradient(circle, #3a1a28 0 6%, #22101a 7% 100%);
-  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
+  background: #8aa97b;
+  filter: url(#rough);
 }
 
 .vinyl {
   position: absolute;
   inset: 0;
   border-radius: 50%;
+}
+
+.vinyl-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
   background:
-    conic-gradient(from 20deg, transparent 0 20%, rgba(255, 255, 255, 0.16) 25%, transparent 30% 70%, rgba(255, 255, 255, 0.16) 75%, transparent 80%),
-    repeating-radial-gradient(circle, #1c0d15 0 2px, #2a1220 3px 4px);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    radial-gradient(circle at 38% 34%, rgba(253, 245, 236, 0.16) 0 6%, transparent 22%),
+    repeating-radial-gradient(circle, #2a1220 0 5px, #3a1a28 6px 8px, #2a1220 9px 14px);
+  box-shadow: 0.8cqw 0.8cqw 0 rgba(58, 26, 40, 0.5);
+  filter: url(#rough);
+}
+
+/* empty platter shows a bare record placeholder so the player isn't blank */
+.slipmat::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #2a1220 0 5px, #3a1a28 6px 8px, #2a1220 9px 14px);
+  opacity: 0.0;
 }
 
 .vinyl-label {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 36%;
+  width: 34%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
+  background-color: #fdf5ec;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 0.6cqw #fdf5ec;
+  filter: url(#rough);
 }
 
 .vinyl-label::after {
@@ -558,11 +555,11 @@ body::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 10%;
+  width: 9%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #fdf5ec;
+  background: #2a1220;
 }
 
 .vinyl-loading {
@@ -590,75 +587,115 @@ body::after {
   }
 }
 
-/* tonearm swings onto the record */
+/* big chunky tonearm: counterweight block, thin rod, small headshell */
 .tonearm {
   position: absolute;
-  top: 10%;
-  right: 8%;
+  top: 20%;
+  left: 82%;
   width: 0;
   height: 0;
   transform-origin: 0 0;
   transform: rotate(0deg);
   transition: transform 0.9s ease 0.5s;
+  filter: url(#rough);
 }
 
 .deck-spinning .tonearm {
-  transform: rotate(30deg);
+  transform: rotate(34deg);
 }
 
-.tonearm-base {
+.tonearm-weight {
   position: absolute;
-  top: -14px;
-  left: -14px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #752446;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  top: -17cqw;
+  left: -3.2cqw;
+  width: 6.4cqw;
+  height: 17cqw;
+  border-radius: 2px;
+  background: #3a1a28;
 }
 
 .tonearm-rod {
   position: absolute;
   top: 0;
-  left: -2px;
-  width: 4px;
+  left: -0.7cqw;
+  width: 1.4cqw;
   height: 58cqw;
-  background: #752446;
+  background: #fdf5ec;
+  border: 0.4cqw solid #752446;
   border-radius: 2px;
-  transform-origin: 50% 0;
 }
 
 .tonearm-head {
   position: absolute;
-  left: -7px;
-  top: 56cqw;
-  width: 14px;
-  height: 22px;
-  border-radius: 3px;
-  background: #752446;
+  top: 55cqw;
+  left: -2cqw;
+  width: 4cqw;
+  height: 7.5cqw;
+  border-radius: 2px;
+  background: #fdf5ec;
+  border: 0.5cqw solid #752446;
+}
+
+/* knobs down the right edge, labelled by hand */
+.tt-knobs {
+  position: absolute;
+  top: 38%;
+  right: 4%;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5cqw;
+  align-items: center;
+}
+
+.tt-knobs span {
+  position: relative;
+  padding-top: 5.5cqw;
+  font-size: 2.1cqw;
+  font-style: italic;
+  line-height: 1;
+  color: #752446;
+}
+
+.tt-knobs span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4cqw;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fdf5ec;
+  border: 1cqw solid #3a1a28;
 }
 
 .tt-status {
-  margin: 1rem 0 0;
+  margin: 1.5rem 0 0;
   text-align: center;
   font-style: italic;
   font-size: 1.15rem;
   color: var(--accent);
 }
 
-/* wall of records */
+/* wall of records: a rough sage board with a hard drawn shadow */
 .wall {
-  padding: clamp(0.75rem, 2vw, 1.5rem);
-  background: rgba(253, 245, 236, 0.55);
-  border: 10px solid #a1c191;
-  border-radius: 6px;
-  box-shadow: 0 24px 50px rgba(60, 90, 60, 0.2);
+  position: relative;
+  padding: clamp(1rem, 2.4vw, 1.9rem);
+  background: #c8dcbf;
+  border-radius: 12px 8px 14px 9px;
+  box-shadow: 0.8rem 0.8rem 0 #8aa97b;
+}
+
+.wall::after {
+  border-radius: 12px 8px 14px 9px;
 }
 
 .wall-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.5rem);
+  gap: clamp(0.9rem, 2.2vw, 1.75rem);
 }
 
 @media (max-width: 575px) {
@@ -675,6 +712,17 @@ body::after {
   transition: transform 0.35s ease, opacity 0.35s ease, color 0.3s ease;
 }
 
+/* slightly off-kilter, like they were put up by hand */
+.wall-grid > :nth-child(3n + 1) {
+  rotate: -2deg;
+}
+.wall-grid > :nth-child(3n + 2) {
+  rotate: 1.5deg;
+}
+.wall-grid > :nth-child(3n) {
+  rotate: -1deg;
+}
+
 .sleeve-art {
   position: relative;
   display: block;
@@ -682,7 +730,7 @@ body::after {
   margin-top: 14%;
 }
 
-/* black record peeking out of the top of the sleeve */
+/* record peeking out of the top of the sleeve */
 .sleeve-disc {
   position: absolute;
   top: -12%;
@@ -690,7 +738,8 @@ body::after {
   width: 90%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #dc5a8b 0 14%, #22101a 15% 100%);
+  background: radial-gradient(circle, #dc5a8b 0 14%, #2a1220 15% 100%);
+  filter: url(#rough);
   transition: top 0.35s ease;
 }
 
@@ -700,13 +749,15 @@ body::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border: 3px solid #3a1a28;
   border-radius: 3px;
-  box-shadow: 0 8px 20px rgba(117, 36, 70, 0.28);
+  box-shadow: 0.35rem 0.35rem 0 rgba(58, 26, 40, 0.55);
+  filter: url(#rough);
 }
 
 .sleeve-name {
   display: block;
-  margin-top: 0.7rem;
+  margin-top: 0.8rem;
   font-style: italic;
   font-size: 1.15rem;
   line-height: 1.15;
@@ -716,7 +767,7 @@ body::after {
   display: block;
   font-style: italic;
   font-size: 0.8rem;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .sleeve:hover {

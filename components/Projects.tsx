@@ -51,13 +51,20 @@ export default function Projects() {
         <div className={`deck deck-${phase}`}>
           {/* record player */}
           <div className="turntable" aria-hidden="true">
+            {/* wobbly, hand-drawn edge filter shared by the player and wall */}
+            <svg className="rough-defs" width="0" height="0" aria-hidden="true">
+              <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
+              </filter>
+            </svg>
             <div className="tt-panel">
-              <div className="tt-speaker" />
-              <div className="tt-lamp" />
+              <div className="tt-body" />
               <div className="platter">
                 <div className="slipmat" />
                 {chosen && (
                   <div className={`vinyl vinyl-${phase}`}>
+                    <div className="vinyl-disc" />
                     <div
                       className="vinyl-label"
                       style={{ backgroundImage: `url(${chosen.image})` }}
@@ -66,13 +73,14 @@ export default function Projects() {
                 )}
               </div>
               <div className="tonearm">
-                <span className="tonearm-base" />
+                <span className="tonearm-weight" />
                 <span className="tonearm-rod" />
                 <span className="tonearm-head" />
               </div>
-              <div className="tt-buttons">
-                <span />
-                <span className="on" />
+              <div className="tt-knobs">
+                {["low", "high", "bass", "volume"].map((k) => (
+                  <span key={k}>{k}</span>
+                ))}
               </div>
             </div>
             <p className="tt-status">
