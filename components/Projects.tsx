@@ -3,6 +3,8 @@ import { Col, Container, Row } from "react-bootstrap";
 import Marquee from "@/components/Marquee";
 import { projects } from "@/data/portfolio";
 
+const STAR = "50,0 61,34 100,38 69,60 79,100 50,76 21,100 31,60 0,38 39,34";
+
 export default function Projects() {
   return (
     <section id="projects" className="section projects">
@@ -12,15 +14,20 @@ export default function Projects() {
         <Row className="g-5 justify-content-center">
           {projects.map((p) => (
             <Col xs={6} md={4} key={p.title}>
-              <Link href={`/projects/${p.slug}`} className="folder" aria-label={p.title}>
-                <div className="folder-art">
-                  <span className="folder-back" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt="" className="folder-peek" />
-                  <span className="folder-front" />
-                </div>
-                <span className="folder-name">{p.title}</span>
-                <span className="folder-tags">{p.tags.join(" · ")}</span>
+              <Link
+                href={`/projects/${p.slug}`}
+                className="polaroid"
+                aria-label={p.title}
+              >
+                <svg viewBox="0 0 100 100" className="polaroid-star" aria-hidden="true">
+                  <polygon points={STAR} fill="currentColor" className="spin-star" />
+                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image} alt="" className="polaroid-photo" />
+                <span className="polaroid-caption">
+                  <span className="polaroid-name">{p.title}</span>
+                  <span className="polaroid-tags">{p.tags.join(" · ")}</span>
+                </span>
               </Link>
             </Col>
           ))}
