@@ -17,7 +17,8 @@ html {
 body {
   background: #eef3ea;
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
 }
 
 .btn-primary {
@@ -262,7 +263,8 @@ body::after {
 
 .hero-sub {
   font-style: italic;
-  font-size: clamp(1.1rem, 2.4vw, 2rem);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.8vw, 2.4rem);
   line-height: 1.25;
   margin: 1rem 0 0;
 }
@@ -372,10 +374,11 @@ body::after {
   align-items: center;
   gap: 1.5rem;
   padding-right: 1.5rem;
-  font-style: italic;
+  font-family: var(--font-script), cursive;
+  font-style: normal;
   font-weight: 400;
-  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
-  line-height: 1.15;
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -504,8 +507,9 @@ body::after {
 
 .blob-name {
   display: block;
-  font-style: italic;
-  font-size: 1.6rem;
+  font-family: var(--font-script), cursive;
+  font-style: normal;
+  font-size: 2.4rem;
   line-height: 1.15;
 }
 
@@ -612,9 +616,10 @@ body::after {
 }
 
 .case-title {
-  font-style: italic;
+  font-family: var(--font-script), cursive;
+  font-style: normal;
   font-weight: 400;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(3rem, 8vw, 6rem);
   line-height: 1.05;
   color: var(--accent);
   margin-bottom: 1.25rem;
@@ -666,7 +671,7 @@ body::after {
 }
 
 .case-heading {
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.75rem, 4vw, 2.75rem);
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
@@ -820,4 +825,37 @@ body::after {
   background: var(--accent);
   -webkit-mask: url("/about-title.png") center / contain no-repeat;
   mask: url("/about-title.png") center / contain no-repeat;
+}
+
+/* Vintage ornament: hand-drawn flourish frame behind the hero */
+.hero-flourish {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(94vw, 1300px);
+  height: min(86vh, 900px);
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero {
+  overflow: hidden;
+}
+
+/* delicate, slightly bolder serif italic for the nav and small captions */
+.site-nav .navbar-nav .nav-link {
+  font-weight: 500;
+  font-size: 1.7rem;
+}
+
+.blob-tags,
+.title-tags {
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.marquee-text {
+  padding-inline: 0.1em;
 }
