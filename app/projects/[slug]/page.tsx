@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: PageProps) {
       <header className="case-top">
         <Link href="/" aria-label="Home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="hk" className="logo-star" />
+          <img src="/hk-logo.svg" alt="hk" className="logo-star" />
         </Link>
       </header>
 
