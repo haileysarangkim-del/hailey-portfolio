@@ -112,6 +112,12 @@ const placeholderSections = (image: string): CaseSection[] => [
   },
 ];
 
+// plain colour square used as a placeholder album cover (no text on it)
+const cover = (hex: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#${hex}"/></svg>`,
+  )}`;
+
 const img = (hex: string, text: string) =>
   `https://placehold.co/1200x750/${hex}/ffffff?text=${text}`;
 
@@ -123,7 +129,7 @@ export const projects: Project[] = [
       "A one-sentence summary of what this project is and the problem it solves.",
     description: "A short description of what this project does.",
     tags: ["Next.js", "React", "Bootstrap"],
-    image: img("6c5ce7", "Project+One"),
+    image: cover("6c5ce7"),
     period: "jan 2025 - mar 2025",
     role: "Product Designer",
     team: "Team name",
@@ -137,7 +143,7 @@ export const projects: Project[] = [
       "A one-sentence summary of what this project is and the problem it solves.",
     description: "Another project highlight.",
     tags: ["React", "Node.js"],
-    image: img("00b894", "Project+Two"),
+    image: cover("00b894"),
     period: "apr 2025 - jun 2025",
     role: "Designer & Developer",
     team: "Team name",
@@ -151,7 +157,7 @@ export const projects: Project[] = [
       "A one-sentence summary of what this project is and the problem it solves.",
     description: "A third example project.",
     tags: ["JavaScript", "CSS"],
-    image: img("e17055", "Project+Three"),
+    image: cover("e17055"),
     period: "jul 2025 - sep 2025",
     role: "Marketing Lead",
     team: "Team name",

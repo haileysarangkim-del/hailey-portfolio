@@ -54,8 +54,8 @@ export default function Projects() {
             {/* wobbly, hand-drawn edge filter shared by the player and wall */}
             <svg className="rough-defs" width="0" height="0" aria-hidden="true">
               <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n" />
-                <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="2" />
               </filter>
             </svg>
             <div className="tt-panel">

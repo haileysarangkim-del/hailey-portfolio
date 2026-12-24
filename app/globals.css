@@ -448,26 +448,14 @@ body::after {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: center;
+  align-items: stretch;
+  margin-bottom: 3rem;
 }
 
 @media (max-width: 767px) {
   .deck {
     grid-template-columns: 1fr;
   }
-}
-
-/* chalky paper grain used on the player body and wall */
-.tt-body::after,
-.wall::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 1.1 -0.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-  opacity: 0.55;
-  pointer-events: none;
 }
 
 /* turntable */
@@ -483,10 +471,9 @@ body::after {
 
 .tt-body {
   position: absolute;
-  inset: 0 2.5% 2.5% 0;
-  border-radius: 14px 8px 16px 10px;
+  inset: 0;
+  border-radius: 12px;
   background: #c8dcbf;
-  box-shadow: 0.9cqw 0.9cqw 0 #8aa97b, 2.2cqw 2.2cqw 0 #6f8d63;
   filter: url(#rough);
 }
 
@@ -521,7 +508,6 @@ body::after {
   background:
     radial-gradient(circle at 38% 34%, rgba(253, 245, 236, 0.16) 0 6%, transparent 22%),
     repeating-radial-gradient(circle, #2a1220 0 5px, #3a1a28 6px 8px, #2a1220 9px 14px);
-  box-shadow: 0.8cqw 0.8cqw 0 rgba(58, 26, 40, 0.5);
   filter: url(#rough);
 }
 
@@ -670,7 +656,11 @@ body::after {
 }
 
 .tt-status {
-  margin: 1.5rem 0 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 1rem 0 0;
   text-align: center;
   font-style: italic;
   font-size: 1.15rem;
@@ -680,19 +670,17 @@ body::after {
 /* wall of records: a rough sage board with a hard drawn shadow */
 .wall {
   position: relative;
+  display: flex;
+  align-items: center;
   padding: clamp(1rem, 2.4vw, 1.9rem);
   background: #c8dcbf;
-  border-radius: 12px 8px 14px 9px;
-  box-shadow: 0.8rem 0.8rem 0 #8aa97b;
-}
-
-.wall::after {
-  border-radius: 12px 8px 14px 9px;
+  border-radius: 12px;
 }
 
 .wall-grid {
   position: relative;
   z-index: 1;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.9rem, 2.2vw, 1.75rem);
@@ -710,17 +698,6 @@ body::after {
   text-decoration: none;
   color: var(--accent);
   transition: transform 0.35s ease, opacity 0.35s ease, color 0.3s ease;
-}
-
-/* slightly off-kilter, like they were put up by hand */
-.wall-grid > :nth-child(3n + 1) {
-  rotate: -2deg;
-}
-.wall-grid > :nth-child(3n + 2) {
-  rotate: 1.5deg;
-}
-.wall-grid > :nth-child(3n) {
-  rotate: -1deg;
 }
 
 .sleeve-art {
@@ -751,7 +728,6 @@ body::after {
   object-fit: cover;
   border: 3px solid #3a1a28;
   border-radius: 3px;
-  box-shadow: 0.35rem 0.35rem 0 rgba(58, 26, 40, 0.55);
   filter: url(#rough);
 }
 
