@@ -108,7 +108,7 @@ body {
 }
 
 .site-nav .navbar-nav .nav-link:hover {
-  color: #fb8a5c;
+  color: #752446;
 }
 
 .site-nav .navbar-nav .nav-link:hover::after {
@@ -531,11 +531,11 @@ body::after {
 /* hovered blob grows and warms to peach, the others shrink back */
 .blob-card:hover {
   transform: scale(1.1);
-  color: #fb8a5c;
+  color: #752446;
 }
 
 .blob-card:hover .blob-photo {
-  box-shadow: 0 28px 60px rgba(251, 138, 92, 0.35);
+  box-shadow: 0 28px 60px rgba(117, 36, 70, 0.35);
 }
 
 .projects .row:has(.blob-card:hover) .blob-card:not(:hover) {
@@ -584,7 +584,7 @@ body::after {
 }
 
 .case-back:hover {
-  color: #fb8a5c;
+  color: #752446;
 }
 
 .case-back:hover::after {
@@ -784,14 +784,14 @@ body::after {
     stop-color: #dc5a8b;
   }
   50% {
-    stop-color: #55bde6;
+    stop-color: #752446;
   }
 }
 
-/* the logo is an image, so shift its hue instead */
+/* the logo is an image, so darken it instead */
 @keyframes star-tint {
   50% {
-    filter: hue-rotate(-80deg) saturate(1.15);
+    filter: brightness(0.55) saturate(1.1);
   }
 }
 
