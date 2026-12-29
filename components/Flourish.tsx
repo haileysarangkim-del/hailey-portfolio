@@ -5,7 +5,7 @@ import { FLOURISH_DOTS, FLOURISH_H, FLOURISH_W } from "@/data/flourishDots";
 
 // Translucent pastel dots (blue bottom-left, pink top-right) that ripple slowly outward.
 const COLORS = { "bottom-left": "111, 160, 205", "top-right": "238, 143, 177" } as const;
-const MAX_ALPHA = 0.9;
+const MAX_ALPHA = 1;
 
 type Corner = "bottom-left" | "top-right";
 
@@ -52,7 +52,7 @@ export default function Flourish({ corner = "bottom-left" }: { corner?: Corner }
         // and swell a little, the rest fade back
         const base = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(d * 0.016 - t * 1.1 + (topRight ? 2 : 0));
         const wave = base * base * base;
-        const a = MAX_ALPHA * (0.12 + 0.88 * wave);
+        const a = MAX_ALPHA * (0.58 + 0.42 * wave);
         const r = 0.9 + 0.6 * wave;
         ctx.fillStyle = `rgba(${COLORS[corner]}, ${a.toFixed(3)})`;
         ctx.beginPath();
