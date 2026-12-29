@@ -255,9 +255,15 @@ body::after {
 
 .hero-name-img {
   display: block;
-  margin: 0 auto;
-  width: min(56vw, 800px);
-  height: auto;
+  margin: 0 auto -3vw;
+  width: min(70vw, 960px);
+  aspect-ratio: 1108 / 616;
+  /* pale olive-cream, like the Wildora lettering */
+  background: #c2c26a;
+  -webkit-mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
+  mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
+  /* soften the edges a touch, like ink on paper */
+  filter: blur(0.6px);
 }
 
 .hero-sub {
