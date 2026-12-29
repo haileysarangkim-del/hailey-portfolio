@@ -86,7 +86,8 @@ body {
 
 .site-nav .navbar-nav .nav-link {
   color: var(--lp-text);
-  -webkit-text-stroke: 0;
+  /* 2px heavier: an outline in the text colour adds 1px to each side of every stroke */
+  -webkit-text-stroke: 2px currentColor;
   font-style: italic;
   font-size: 1.7rem;
   padding-left: 1rem;
@@ -262,6 +263,7 @@ body::after {
 }
 
 .hero-sub {
+  -webkit-text-stroke: 2px currentColor;
   margin: 1.25rem 0 0;
   text-align: center;
   color: var(--lp-text);
