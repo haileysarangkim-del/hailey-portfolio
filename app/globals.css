@@ -266,11 +266,11 @@ body::after {
   width: min(40vw, 460px);
 }
 
-/* starts below the nav bar so the two never overlap */
+/* same size and spot as the bottom-left one, mirrored; the nav sits on top of it */
 .flourish-top-right {
   right: 1.5rem;
-  top: 6.5rem;
-  width: min(30vw, 340px);
+  top: 1.5rem;
+  width: min(40vw, 460px);
 }
 
 .hero-name-img {
