@@ -88,7 +88,7 @@ body {
   color: var(--lp-text);
   -webkit-text-stroke: 0;
   font-style: italic;
-  font-size: 1.4rem;
+  font-size: 1.7rem;
   padding-left: 1rem;
   padding-right: 1rem;
 }
@@ -292,12 +292,12 @@ body::after {
   /* same side inset as the nav bar at the top */
   left: 2.5rem;
   right: 2.5rem;
-  bottom: 4rem;
+  bottom: 1.9rem;
   margin: 0;
   text-align: left;
   color: var(--lp-text);
   font-style: italic;
-  font-size: clamp(0.95rem, 1.7vw, 1.4rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
   line-height: 1.3;
 }
 
