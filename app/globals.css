@@ -584,20 +584,6 @@ body::after {
   animation-name: star-spin-hero;
 }
 
-/* hovered stars glow softly, like the nav words */
-.hero .spin-star:hover,
-.hero .spin-star.is-spinning {
-  filter: url(#star-glow);
-}
-
-.site-nav .navbar-brand {
-  transition: filter 0.3s ease;
-}
-
-.site-nav .navbar-brand:hover {
-  filter: drop-shadow(0 0 8px rgba(255, 201, 220, 0.85)) drop-shadow(0 0 18px rgba(255, 201, 220, 0.5));
-}
-
 /* spinning stars turn the same pink as the nav and tagline text */
 .spin-star.is-spinning {
   fill: var(--lp-text);

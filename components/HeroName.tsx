@@ -21,25 +21,6 @@ export default function HeroName() {
             result="round"
           />
         </filter>
-        {/* same rounding as star-round, plus a soft pink glow (used while a star is hovered) */}
-        <filter id="star-glow" x="-150%" y="-150%" width="400%" height="400%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft" />
-          <feColorMatrix
-            in="soft"
-            type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 5 -2.25"
-            result="round"
-          />
-          <feGaussianBlur in="round" stdDeviation="30" result="halo" />
-          <feFlood floodColor="#ffc9dc" floodOpacity="0.9" result="tint" />
-          <feComposite in="tint" in2="halo" operator="in" result="glow" />
-          <feMerge>
-            <feMergeNode in="glow" />
-            <feMergeNode in="glow" />
-            <feMergeNode in="glow" />
-            <feMergeNode in="round" />
-          </feMerge>
-        </filter>
         {/* lettering: slightly rounded corners */}
         <filter id="letter-soft" x="-5%" y="-8%" width="110%" height="116%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="soft" />
