@@ -6,7 +6,7 @@
      default            : cream logo, burgundy symbol + text
      burgundy-logo      : burgundy logo, cream symbol + text                      */
   --lp-logo: #5f87ad;
-  --lp-symbol: #8fb3d6;
+  --lp-symbol: var(--lp-text);
   --lp-symbol-hover: #ee8fb1;
   --lp-text: #5f7a9b;
   --lp-hover: #ee8fb1;
