@@ -15,7 +15,7 @@ html {
 }
 
 body {
-  background: #eef3ea;
+  background: #8c8a3b;
   color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -137,25 +137,6 @@ body {
   text-align: center;
   padding: 6rem 0 4rem;
   color: var(--accent);
-  /* olive paper, like the Wildora reference: uneven tone, soft light patches */
-  background:
-    radial-gradient(60% 45% at 78% 12%, rgba(176, 174, 82, 0.55), transparent 70%),
-    radial-gradient(55% 50% at 12% 88%, rgba(120, 118, 40, 0.5), transparent 70%),
-    radial-gradient(40% 35% at 30% 30%, rgba(160, 158, 70, 0.35), transparent 70%),
-    #8c8a3b;
-}
-
-/* paper grain and a faint horizontal fold across the page */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent 47%, rgba(60, 58, 15, 0.12) 49%, rgba(255, 255, 220, 0.08) 51%, transparent 53%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.24 0 0 0 0 0.08 0 0 0 1.2 -0.5'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-  opacity: 0.7;
-  pointer-events: none;
 }
 
 /* film grain */
@@ -181,7 +162,7 @@ body {
   height: 52vmax;
   left: -22vmax;
   top: -26vmax;
-  background: #fdf5ec;
+  background: #c9c77a;
   animation: blob-move-1 48s ease-in-out infinite alternate;
 }
 
@@ -191,7 +172,7 @@ body {
   height: 54vmax;
   right: -22vmax;
   top: -28vmax;
-  background: #a1c191;
+  background: #a3a14a;
   animation: blob-move-2 56s ease-in-out infinite alternate;
 }
 
@@ -201,7 +182,7 @@ body {
   height: 56vmax;
   left: -28vmax;
   top: 18vh;
-  background: #c8dcbf;
+  background: #b2b058;
   animation: blob-move-3 52s ease-in-out infinite alternate;
 }
 
@@ -211,7 +192,7 @@ body {
   height: 44vmax;
   right: -14vmax;
   top: 32vh;
-  background: #ffffff;
+  background: #d6d58f;
   animation: blob-move-4 44s ease-in-out infinite alternate;
 }
 
@@ -221,7 +202,7 @@ body {
   height: 50vmax;
   left: 0;
   bottom: -30vmax;
-  background: #d5e5cd;
+  background: #98963f;
   animation: blob-move-5 60s ease-in-out infinite alternate;
 }
 
@@ -375,7 +356,7 @@ body::after {
   overflow: hidden;
   padding: 1.25rem 0;
   margin: 3rem 0 7.5rem;
-  color: #ffa57a;
+  color: #f6efc0;
 }
 
 .marquee-track {
@@ -407,7 +388,7 @@ body::after {
 
 /* peachy orange to pink ombre across each word */
 .marquee-text {
-  background: linear-gradient(90deg, #ffa57a 0%, #ed7f82 50%, #dc5a8b 100%);
+  background: linear-gradient(90deg, #f6efc0 0%, #f6c9a0 50%, #f2a3bd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -415,7 +396,7 @@ body::after {
 }
 
 .marquee-star {
-  color: #ed7f82;
+  color: #f2a3bd;
   width: 0.45em;
   height: 0.45em;
   flex-shrink: 0;
@@ -1105,4 +1086,17 @@ body::after {
   background: var(--accent);
   -webkit-mask: url("/about-title.png") center / contain no-repeat;
   mask: url("/about-title.png") center / contain no-repeat;
+}
+
+/* text that sits directly on the olive background */
+#about .text-secondary {
+  color: #2b2a10 !important;
+}
+
+#about .bi-geo-alt-fill {
+  color: #f1f0c4 !important;
+}
+
+.tt-status {
+  color: #f1f0c4;
 }
