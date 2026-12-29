@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { Container } from "react-bootstrap";
-import Marquee from "@/components/Marquee";
 import { projects } from "@/data/portfolio";
 
 const SLIDE_MS = 800; // record slides onto the platter
@@ -46,7 +45,6 @@ export default function Projects() {
   return (
     <section id="projects" className="section projects">
       <h2 className="visually-hidden">My work</h2>
-      <Marquee text="my work" />
       <Container>
         <div className={`deck deck-${phase}`}>
           {/* record player */}

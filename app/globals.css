@@ -360,74 +360,6 @@ body::after {
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Marquee banner */
-.marquee {
-  overflow: hidden;
-  padding: 1.25rem 0;
-  margin: 3rem 0 7.5rem;
-  color: #f6efc0;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 40s linear infinite;
-}
-
-.marquee-reverse .marquee-track {
-  animation-direction: reverse;
-}
-
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-/* peachy orange to pink ombre across each word */
-.marquee-text {
-  background: linear-gradient(90deg, #f6efc0 0%, #f6c9a0 50%, #f2a3bd 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em; /* keeps the italic edge from being clipped */
-}
-
-.marquee-star {
-  color: #f2a3bd;
-  width: 0.45em;
-  height: 0.45em;
-  flex-shrink: 0;
-}
-
-@keyframes marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
-.section-marquee {
-  padding-top: 3rem;
-  overflow-x: clip;
-}
-
 /* Project cards: paper-like, slightly tilted */
 .project-card {
   background: #fffaf6;
@@ -449,10 +381,8 @@ body::after {
 /* Project showcase section */
 .projects {
   display: flow-root;
-  padding-top: 0;
+  padding-top: 6rem;
   padding-bottom: 14rem;
-  /* clicking "my work" lands with the banner about a tenth down the screen */
-  scroll-margin-top: 6vh;
 }
 
 /* Record player + wall of records (hand-drawn, gouache feel) */
