@@ -6,9 +6,9 @@
      default            : cream logo, burgundy symbol + text
      burgundy-logo      : burgundy logo, cream symbol + text                      */
   --lp-logo: #e6e5aa;
-  --lp-symbol: #a3174f;
+  --lp-symbol: #b01e5c;
   --lp-symbol-hover: #f1f0c4;
-  --lp-text: #a3174f;
+  --lp-text: #b01e5c;
 
   --accent: #ff9b8f;
   --accent-dark: #b83c6a;
@@ -119,7 +119,7 @@ body {
 }
 
 .site-nav .navbar-nav .nav-link:hover {
-  color: #a3174f;
+  color: #b01e5c;
 }
 
 .site-nav .navbar-nav .nav-link:hover::after {
@@ -405,7 +405,7 @@ body::after {
 }
 
 .case-back:hover {
-  color: #a3174f;
+  color: #b01e5c;
 }
 
 .case-back:hover::after {
@@ -601,7 +601,7 @@ body::after {
     stop-color: #ff9b8f;
   }
   50% {
-    stop-color: #a3174f;
+    stop-color: #b01e5c;
   }
 }
 
@@ -643,8 +643,8 @@ body::after {
 
 /* Landing variant: burgundy logo, everything else cream */
 [data-landing="burgundy-logo"] {
-  --lp-logo: #a3174f;
+  --lp-logo: #b01e5c;
   --lp-symbol: #f1f0c4;
-  --lp-symbol-hover: #a3174f;
+  --lp-symbol-hover: #b01e5c;
   --lp-text: #f1f0c4;
 }
