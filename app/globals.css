@@ -7,7 +7,7 @@
      burgundy-logo      : burgundy logo, cream symbol + text                      */
   --lp-logo: #e6e5aa;
   --lp-symbol: #ffc9dc;
-  --lp-symbol-hover: #f1f0c4;
+  --lp-symbol-hover: #ffc9dc;
   --lp-text: #ffc9dc;
 
   --accent: #ff9b8f;
@@ -596,9 +596,9 @@ body::after {
   animation-name: star-spin-hero;
 }
 
-/* spinning stars are filled with a shifting pink / blue gradient */
+/* spinning stars turn the same pink as the nav and tagline text */
 .spin-star.is-spinning {
-  fill: url(#star-gradient);
+  fill: var(--lp-text);
 }
 
 .star-stop {
