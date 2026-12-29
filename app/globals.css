@@ -174,7 +174,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(110px);
-  will-change: transform;
+  will-change: translate, scale;
 }
 
 /* cream, top left */
@@ -184,7 +184,9 @@ body {
   left: -22vmax;
   top: -26vmax;
   background: #c9c77a;
-  animation: blob-move-1 48s ease-in-out infinite alternate;
+  /* drifts with scroll: --s is the eased scroll position in px */
+  translate: calc(sin(calc(var(--s, 0) / 600 + 0.9)) * 22vw - sin(0.9) * 22vw) calc(sin(calc(var(--s, 0) / 820 + 1.3)) * 18vh - sin(1.3) * 18vh);
+  scale: calc(1 + 0.10 * sin(calc(var(--s, 0) / 600) ));
 }
 
 /* sage green, top right */
@@ -194,7 +196,9 @@ body {
   right: -22vmax;
   top: -28vmax;
   background: #a3a14a;
-  animation: blob-move-2 56s ease-in-out infinite alternate;
+  /* drifts with scroll: --s is the eased scroll position in px */
+  translate: calc(sin(calc(var(--s, 0) / 700 + 1.8)) * 20vw - sin(1.8) * 20vw) calc(sin(calc(var(--s, 0) / 540 + 2.6)) * 22vh - sin(2.6) * 22vh);
+  scale: calc(1 + 0.08 * sin(calc(var(--s, 0) / 700) ));
 }
 
 /* light sage, left middle */
@@ -204,7 +208,9 @@ body {
   left: -28vmax;
   top: 18vh;
   background: #b2b058;
-  animation: blob-move-3 52s ease-in-out infinite alternate;
+  /* drifts with scroll: --s is the eased scroll position in px */
+  translate: calc(sin(calc(var(--s, 0) / 520 + 2.7)) * 20vw - sin(2.7) * 20vw) calc(sin(calc(var(--s, 0) / 760 + 3.9)) * 16vh - sin(3.9) * 16vh);
+  scale: calc(1 + 0.12 * sin(calc(var(--s, 0) / 520) ));
 }
 
 /* white glow, right middle */
@@ -214,7 +220,9 @@ body {
   right: -14vmax;
   top: 32vh;
   background: #d6d58f;
-  animation: blob-move-4 44s ease-in-out infinite alternate;
+  /* drifts with scroll: --s is the eased scroll position in px */
+  translate: calc(sin(calc(var(--s, 0) / 640 + 3.6)) * 24vw - sin(3.6) * 24vw) calc(sin(calc(var(--s, 0) / 480 + 5.2)) * 20vh - sin(5.2) * 20vh);
+  scale: calc(1 + 0.15 * sin(calc(var(--s, 0) / 640) ));
 }
 
 /* pale sage, bottom */
@@ -224,37 +232,9 @@ body {
   left: 0;
   bottom: -30vmax;
   background: #98963f;
-  animation: blob-move-5 60s ease-in-out infinite alternate;
-}
-
-@keyframes blob-move-1 {
-  to {
-    transform: translate(22vw, 18vh) scale(1.1);
-  }
-}
-
-@keyframes blob-move-2 {
-  to {
-    transform: translate(-20vw, 22vh) scale(1.08);
-  }
-}
-
-@keyframes blob-move-3 {
-  to {
-    transform: translate(20vw, -16vh) scale(1.12);
-  }
-}
-
-@keyframes blob-move-4 {
-  to {
-    transform: translate(-24vw, -20vh) scale(1.15);
-  }
-}
-
-@keyframes blob-move-5 {
-  to {
-    transform: translate(18vw, -12vh) scale(1.1);
-  }
+  /* drifts with scroll: --s is the eased scroll position in px */
+  translate: calc(sin(calc(var(--s, 0) / 560 + 4.5)) * 22vw - sin(4.5) * 22vw) calc(sin(calc(var(--s, 0) / 700 + 6.5)) * 14vh - sin(6.5) * 14vh);
+  scale: calc(1 + 0.10 * sin(calc(var(--s, 0) / 560) ));
 }
 
 @media (prefers-reduced-motion: reduce) {
