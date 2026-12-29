@@ -1,5 +1,6 @@
 import { Container } from "react-bootstrap";
 import HeroName from "@/components/HeroName";
+import { profile } from "@/data/portfolio";
 
 export default function Hero() {
   return (
@@ -9,6 +10,9 @@ export default function Hero() {
           <HeroName />
         </h1>
       </Container>
+      <p className="hero-sub">
+        <span>{profile.tagline}</span> <span>{profile.subtagline}</span>
+      </p>
     </header>
   );
 }
