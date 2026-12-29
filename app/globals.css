@@ -123,8 +123,18 @@ body {
 }
 .logo-star {
   width: 72px;
-  height: 72px;
+  aspect-ratio: 307.05 / 319.18;
   display: block;
+  background-color: #f1f0c4;
+  -webkit-mask: url("/hk-logo-cream.svg") center / contain no-repeat;
+  mask: url("/hk-logo-cream.svg") center / contain no-repeat;
+  transition: background-color 0.25s ease;
+}
+
+/* same hover color as the nav links */
+.logo-star:hover,
+.logo-star.is-spinning {
+  background-color: #752446;
 }
 
 /* Hero */
@@ -1005,10 +1015,6 @@ body::after {
   animation: star-spin 0.7s ease;
 }
 
-.logo-star.is-spinning {
-  animation-name: star-spin, star-tint;
-}
-
 @keyframes star-spin {
   to {
     transform: rotate(360deg);
@@ -1051,13 +1057,6 @@ body::after {
   }
   50% {
     stop-color: #752446;
-  }
-}
-
-/* the logo is an image, so darken it instead */
-@keyframes star-tint {
-  50% {
-    filter: brightness(0.55) saturate(1.1);
   }
 }
 
