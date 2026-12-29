@@ -137,8 +137,8 @@ body {
   aspect-ratio: 307.05 / 319.18;
   display: block;
   background-color: var(--lp-symbol);
-  -webkit-mask: url("/hk-logo-cream.svg") center / contain no-repeat;
-  mask: url("/hk-logo-cream.svg") center / contain no-repeat;
+  -webkit-mask: url("/hk-symbol-round.svg") center / contain no-repeat;
+  mask: url("/hk-symbol-round.svg") center / contain no-repeat;
   transition: background-color 0.25s ease;
 }
 
