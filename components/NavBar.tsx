@@ -1,7 +1,6 @@
 "use client";
 
 import { Nav, Navbar } from "react-bootstrap";
-import NavSwirl from "@/components/NavSwirl";
 
 const links = [
   { href: "#projects", label: "my work" },
@@ -26,7 +25,6 @@ export default function NavBar() {
               href={l.href}
               {...(l.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}
             >
-              <NavSwirl />
               {l.label}
             </Nav.Link>
           ))}
