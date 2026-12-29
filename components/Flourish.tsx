@@ -53,7 +53,7 @@ export default function Flourish({ corner = "bottom-left" }: { corner?: Corner }
         const base = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(d * 0.016 - t * 1.1 + (topRight ? 2 : 0));
         const wave = base * base * base;
         const a = MAX_ALPHA * (0.12 + 0.88 * wave);
-        const r = 0.65 + 0.55 * wave;
+        const r = 0.9 + 0.6 * wave;
         ctx.fillStyle = `rgba(${CREAM}, ${a.toFixed(3)})`;
         ctx.beginPath();
         const px = topRight ? cssW - x * sx : x * sx;
