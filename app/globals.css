@@ -74,7 +74,7 @@ body {
 }
 
 .site-nav .navbar-nav .nav-link {
-  color: #f1f0c4;
+  color: #752446;
   -webkit-text-stroke: 0;
   font-style: italic;
   font-size: 1.4rem;
@@ -269,7 +269,7 @@ body::after {
   width: min(88vw, 1250px);
   aspect-ratio: 1108 / 616;
   /* pale olive-cream, like the Wildora lettering */
-  background: #e6e5aa;
+  background: #752446;
   -webkit-mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
   mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
   /* soften the edges a touch, like ink on paper */
