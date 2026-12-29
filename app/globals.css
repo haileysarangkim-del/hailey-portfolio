@@ -104,31 +104,19 @@ body {
   position: relative;
 }
 
-/* underline that slides in from the left on hover and out to the right */
-.site-nav .navbar-nav .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 0.2rem;
-  height: 1.5px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s ease;
+/* on hover the word grows a little and glows softly */
+.site-nav .navbar-nav .nav-link {
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
 
 .site-nav .navbar-nav .nav-link:hover {
   color: #ffc9dc;
-}
-
-.site-nav .navbar-nav .nav-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  transform: scale(1.12);
+  text-shadow: 0 0 8px rgba(255, 201, 220, 0.85), 0 0 18px rgba(255, 201, 220, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav .navbar-nav .nav-link::after {
+  .site-nav .navbar-nav .nav-link {
     transition: none;
   }
 }
