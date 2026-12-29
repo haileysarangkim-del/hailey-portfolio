@@ -88,7 +88,7 @@ body {
   color: var(--lp-text);
   -webkit-text-stroke: 0;
   font-style: italic;
-  font-size: 1.7rem;
+  font-size: 1.35rem;
   padding-left: 1rem;
   padding-right: 1rem;
 }
@@ -285,7 +285,7 @@ body::after {
   text-align: center;
   color: var(--lp-text);
   font-style: italic;
-  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  font-size: clamp(1rem, 1.9vw, 1.6rem);
   line-height: 1.25;
 }
 
