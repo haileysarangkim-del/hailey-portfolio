@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import { FLOURISH_DOTS, FLOURISH_H, FLOURISH_W } from "@/data/flourishDots";
 
-// Translucent cream dots (same cream as the logo) that ripple slowly outward.
-const CREAM = "230, 229, 170";
-const MAX_ALPHA = 1;
+// Translucent pastel dots (blue bottom-left, pink top-right) that ripple slowly outward.
+const COLORS = { "bottom-left": "111, 160, 205", "top-right": "238, 143, 177" } as const;
+const MAX_ALPHA = 0.9;
 
 type Corner = "bottom-left" | "top-right";
 
@@ -54,7 +54,7 @@ export default function Flourish({ corner = "bottom-left" }: { corner?: Corner }
         const wave = base * base * base;
         const a = MAX_ALPHA * (0.12 + 0.88 * wave);
         const r = 0.9 + 0.6 * wave;
-        ctx.fillStyle = `rgba(${CREAM}, ${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(${COLORS[corner]}, ${a.toFixed(3)})`;
         ctx.beginPath();
         const px = topRight ? cssW - x * sx : x * sx;
         const py = topRight ? y * sy : cssH - y * sy;
@@ -75,7 +75,7 @@ export default function Flourish({ corner = "bottom-left" }: { corner?: Corner }
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [topRight]);
+  }, [topRight, corner]);
 
   return <canvas ref={ref} className={`flourish flourish-${corner}`} aria-hidden="true" />;
 }
