@@ -21,7 +21,7 @@ export default function HeroName() {
             result="round"
           />
         </filter>
-        {/* lettering: slightly rounded corners and lines that drift a little off-straight */}
+        {/* lettering: slightly rounded corners */}
         <filter id="letter-soft" x="-5%" y="-8%" width="110%" height="116%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="soft" />
           <feColorMatrix
@@ -30,8 +30,6 @@ export default function HeroName() {
             values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 5 -2.25"
             result="round"
           />
-          <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="1" seed="8" result="drift" />
-          <feDisplacementMap in="round" in2="drift" scale="9" />
         </filter>
       </defs>
       <g filter="url(#letter-soft)">

@@ -254,6 +254,15 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+.flourish {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  width: min(40vw, 460px);
+  aspect-ratio: 736 / 920;
+  pointer-events: none;
+}
+
 .hero-name-img {
   display: block;
   margin: 0 auto;
