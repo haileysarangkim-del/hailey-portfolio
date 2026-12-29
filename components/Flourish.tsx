@@ -48,9 +48,12 @@ export default function Flourish({ corner = "bottom-left" }: { corner?: Corner }
       const oy = 120;
       for (const [x, y] of FLOURISH_DOTS) {
         const d = Math.hypot(x - ox, y - oy);
-        const wave = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(d * 0.022 - t * 0.9 + (topRight ? 2 : 0));
-        const a = MAX_ALPHA * (0.4 + 0.6 * wave);
-        const r = 0.7 + 0.2 * wave;
+        // a soft band of light travelling outward: dots inside the band glow
+        // and swell a little, the rest fade back
+        const base = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(d * 0.016 - t * 1.1 + (topRight ? 2 : 0));
+        const wave = base * base * base;
+        const a = MAX_ALPHA * (0.12 + 0.88 * wave);
+        const r = 0.65 + 0.55 * wave;
         ctx.fillStyle = `rgba(${CREAM}, ${a.toFixed(3)})`;
         ctx.beginPath();
         const px = topRight ? cssW - x * sx : x * sx;
