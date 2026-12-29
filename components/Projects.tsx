@@ -58,10 +58,9 @@ export default function Projects() {
                 <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
               </filter>
             </svg>
-            <div className="tt-panel">
-              <div className="tt-body" />
-              <div className="platter">
-                <div className="slipmat" />
+            <div className="tt-art">
+              {/* the record sits on the platter of the drawing, tilted to match */}
+              <div className="tt-disc">
                 {chosen && (
                   <div className={`vinyl vinyl-${phase}`}>
                     <div className="vinyl-disc" />
@@ -72,16 +71,7 @@ export default function Projects() {
                   </div>
                 )}
               </div>
-              <div className="tonearm">
-                <span className="tonearm-weight" />
-                <span className="tonearm-rod" />
-                <span className="tonearm-head" />
-              </div>
-              <div className="tt-knobs">
-                {["low", "high", "bass", "volume"].map((k) => (
-                  <span key={k}>{k}</span>
-                ))}
-              </div>
+              <span className="tt-drawing" />
             </div>
             <p className="tt-status">
               {phase === "idle" ? "pick a record" : "now playing"}

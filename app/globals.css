@@ -491,39 +491,6 @@ body::after {
   position: relative;
 }
 
-.tt-panel {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  container-type: inline-size;
-}
-
-.tt-body {
-  position: absolute;
-  inset: 0 2.5% 2.5% 0;
-  border-radius: 14px 8px 16px 10px;
-  background: #c8dcbf;
-  box-shadow: 0.9cqw 0.9cqw 0 #8aa97b, 2.2cqw 2.2cqw 0 #6f8d63;
-  filter: url(#rough);
-}
-
-.platter {
-  position: absolute;
-  top: 47%;
-  left: 40%;
-  width: 70%;
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-}
-
-.slipmat {
-  position: absolute;
-  inset: -2%;
-  border-radius: 50%;
-  background: #8aa97b;
-  filter: url(#rough);
-}
-
 .vinyl {
   position: absolute;
   inset: 0;
@@ -539,16 +506,6 @@ body::after {
     repeating-radial-gradient(circle, #2a1220 0 5px, #3a1a28 6px 8px, #2a1220 9px 14px);
   box-shadow: 0.8cqw 0.8cqw 0 rgba(58, 26, 40, 0.5);
   filter: url(#rough);
-}
-
-/* empty platter shows a bare record placeholder so the player isn't blank */
-.slipmat::after {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, #2a1220 0 5px, #3a1a28 6px 8px, #2a1220 9px 14px);
-  opacity: 0.0;
 }
 
 .vinyl-label {
@@ -603,86 +560,30 @@ body::after {
   }
 }
 
-/* big chunky tonearm: counterweight block, thin rod, small headshell */
-.tonearm {
-  position: absolute;
-  top: 20%;
-  left: 82%;
-  width: 0;
-  height: 0;
-  transform-origin: 0 0;
-  transform: rotate(0deg);
-  transition: transform 0.9s ease 0.5s;
-  filter: url(#rough);
-}
-
-.deck-spinning .tonearm {
-  transform: rotate(34deg);
-}
-
-.tonearm-weight {
-  position: absolute;
-  top: -17cqw;
-  left: -3.2cqw;
-  width: 6.4cqw;
-  height: 17cqw;
-  border-radius: 2px;
-  background: #3a1a28;
-}
-
-.tonearm-rod {
-  position: absolute;
-  top: 0;
-  left: -0.7cqw;
-  width: 1.4cqw;
-  height: 58cqw;
-  background: #fdf5ec;
-  border: 0.4cqw solid #752446;
-  border-radius: 2px;
-}
-
-.tonearm-head {
-  position: absolute;
-  top: 55cqw;
-  left: -2cqw;
-  width: 4cqw;
-  height: 7.5cqw;
-  border-radius: 2px;
-  background: #fdf5ec;
-  border: 0.5cqw solid #752446;
-}
-
-/* knobs down the right edge, labelled by hand */
-.tt-knobs {
-  position: absolute;
-  top: 38%;
-  right: 4%;
-  display: flex;
-  flex-direction: column;
-  gap: 4.5cqw;
-  align-items: center;
-}
-
-.tt-knobs span {
+.tt-art {
   position: relative;
-  padding-top: 5.5cqw;
-  font-size: 2.1cqw;
-  font-style: italic;
-  line-height: 1;
-  color: #752446;
+  width: 100%;
+  aspect-ratio: 450 / 248;
+  container-type: inline-size;
 }
 
-.tt-knobs span::before {
-  content: "";
+/* the line drawing: ink colour comes from CSS, background is transparent */
+.tt-drawing {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 4cqw;
+  inset: 0;
+  background: #2a1220;
+  -webkit-mask: url("/record-player.png") center / 100% 100% no-repeat;
+  mask: url("/record-player.png") center / 100% 100% no-repeat;
+}
+
+/* platter ellipse of the drawing: centre (38.7%, 19.4%), 44% wide, tilted ~78deg */
+.tt-disc {
+  position: absolute;
+  left: 38.7%;
+  top: 19.4%;
+  width: 44%;
   aspect-ratio: 1 / 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: #fdf5ec;
-  border: 1cqw solid #3a1a28;
+  transform: translate(-50%, -50%) rotateX(78.3deg);
 }
 
 .tt-status {
@@ -819,9 +720,6 @@ body::after {
   .vinyl-loading,
   .vinyl-spinning {
     animation: none;
-  }
-  .tonearm {
-    transition: none;
   }
 }
 
