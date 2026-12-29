@@ -258,7 +258,7 @@ body::after {
 .hero-name-img {
   display: block;
   margin: 0 auto;
-  width: min(52vw, 760px);
+  width: min(40vw, 580px);
   height: auto;
 }
 
