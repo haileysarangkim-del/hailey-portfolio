@@ -1,4 +1,15 @@
 :root {
+  /* ---- landing page colour variants (switch with <html data-landing="...">) ----
+     logo   = big "Hailey Kim" lettering
+     symbol = small "hk" star, top left
+     text   = nav links + tagline
+     default            : cream logo, burgundy symbol + text
+     burgundy-logo      : burgundy logo, cream symbol + text                      */
+  --lp-logo: #e6e5aa;
+  --lp-symbol: #752446;
+  --lp-symbol-hover: #f1f0c4;
+  --lp-text: #752446;
+
   --accent: #ff9b8f;
   --accent-dark: #b83c6a;
   --ink: #1e1e2f;
@@ -74,7 +85,7 @@ body {
 }
 
 .site-nav .navbar-nav .nav-link {
-  color: #752446;
+  color: var(--lp-text);
   -webkit-text-stroke: 0;
   font-style: italic;
   font-size: 1.4rem;
@@ -125,16 +136,16 @@ body {
   width: 72px;
   aspect-ratio: 307.05 / 319.18;
   display: block;
-  background-color: #752446;
+  background-color: var(--lp-symbol);
   -webkit-mask: url("/hk-logo-cream.svg") center / contain no-repeat;
   mask: url("/hk-logo-cream.svg") center / contain no-repeat;
   transition: background-color 0.25s ease;
 }
 
-/* the symbol turns cream on hover */
+/* the symbol swaps to its hover color on hover */
 .logo-star:hover,
 .logo-star.is-spinning {
-  background-color: #f1f0c4;
+  background-color: var(--lp-symbol-hover);
 }
 
 /* Hero */
@@ -269,7 +280,7 @@ body::after {
   width: min(88vw, 1250px);
   aspect-ratio: 1108 / 616;
   /* pale olive-cream, like the Wildora lettering */
-  background: #e6e5aa;
+  background: var(--lp-logo);
   -webkit-mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
   mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
   /* soften the edges a touch, like ink on paper */
@@ -284,7 +295,7 @@ body::after {
   bottom: 1.25rem;
   margin: 0;
   text-align: left;
-  color: #752446;
+  color: var(--lp-text);
   font-style: italic;
   font-size: clamp(0.95rem, 1.7vw, 1.4rem);
   line-height: 1.3;
@@ -1116,4 +1127,12 @@ body::after {
 
 .sleeve:hover {
   color: #752446;
+}
+
+/* Landing variant: burgundy logo, everything else cream */
+[data-landing="burgundy-logo"] {
+  --lp-logo: #752446;
+  --lp-symbol: #f1f0c4;
+  --lp-symbol-hover: #752446;
+  --lp-text: #f1f0c4;
 }
