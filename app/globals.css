@@ -283,8 +283,9 @@ body::after {
   background: var(--lp-logo);
   -webkit-mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
   mask: url("/hailey-kim-lettering.png") center / contain no-repeat;
-  /* soften the edges a touch, like ink on paper */
-  filter: blur(0.6px);
+  /* slightly bolder, fuzzy edges and a little see-through (filter in HeroName.tsx) */
+  filter: url(#logo-soft);
+  opacity: 0.88;
 }
 
 .hero-sub {
