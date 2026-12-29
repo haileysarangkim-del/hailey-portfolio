@@ -127,7 +127,7 @@ body {
   background-color: var(--lp-symbol);
   -webkit-mask: url("/hk-symbol-round.svg") center / contain no-repeat;
   mask: url("/hk-symbol-round.svg") center / contain no-repeat;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.5s ease;
 }
 
 /* the symbol swaps to its hover color on hover */
@@ -599,6 +599,11 @@ body::after {
 }
 
 /* spinning stars turn the same pink as the nav and tagline text */
+.spin-star {
+  transition: fill 0.5s ease;
+}
+
+.spin-star:hover,
 .spin-star.is-spinning {
   fill: var(--lp-text);
 }
