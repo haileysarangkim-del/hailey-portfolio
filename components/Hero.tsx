@@ -1,5 +1,4 @@
 import { Container } from "react-bootstrap";
-import Doodles from "@/components/Doodles";
 import Flourish from "@/components/Flourish";
 import HeroName from "@/components/HeroName";
 import { profile } from "@/data/portfolio";
@@ -7,7 +6,6 @@ import { profile } from "@/data/portfolio";
 export default function Hero() {
   return (
     <header id="home" className="hero">
-      <Doodles />
       <Flourish />
       <Flourish corner="top-right" />
       <Container fluid className="px-4 px-md-5 position-relative" style={{ zIndex: 1 }}>

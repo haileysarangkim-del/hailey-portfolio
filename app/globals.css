@@ -252,29 +252,6 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* hand-drawn pastel doodles scattered around the landing page */
-.doodle {
-  position: absolute;
-  pointer-events: none;
-  animation: doodle-float 8s ease-in-out infinite alternate;
-}
-
-@keyframes doodle-float {
-  from {
-    transform: translateY(0) rotate(var(--rot, 0deg));
-  }
-  to {
-    transform: translateY(-9px) rotate(calc(var(--rot, 0deg) + 6deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .doodle {
-    animation: none;
-    transform: rotate(var(--rot, 0deg));
-  }
-}
-
 .flourish {
   position: absolute;
   aspect-ratio: 736 / 920;
