@@ -9,10 +9,11 @@ export default function Hero() {
         <h1 className="m-0">
           <HeroName />
         </h1>
+        <p className="hero-sub">
+          <span>{profile.tagline}</span>
+          <span>{profile.subtagline}</span>
+        </p>
       </Container>
-      <p className="hero-sub">
-        <span>{profile.tagline}</span> <span>{profile.subtagline}</span>
-      </p>
     </header>
   );
 }
