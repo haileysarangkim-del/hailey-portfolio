@@ -5,7 +5,7 @@ import { FLOURISH_DOTS, FLOURISH_H, FLOURISH_W } from "@/data/flourishDots";
 
 // Translucent cream dots (same cream as the logo) that ripple slowly outward.
 const CREAM = "230, 229, 170";
-const MAX_ALPHA = 0.85;
+const MAX_ALPHA = 1;
 
 type Corner = "bottom-left" | "top-right";
 
@@ -49,8 +49,8 @@ export default function Flourish({ corner = "bottom-left" }: { corner?: Corner }
       for (const [x, y] of FLOURISH_DOTS) {
         const d = Math.hypot(x - ox, y - oy);
         const wave = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(d * 0.022 - t * 0.9 + (topRight ? 2 : 0));
-        const a = MAX_ALPHA * (0.25 + 0.75 * wave);
-        const r = 0.6 + 0.6 * wave;
+        const a = MAX_ALPHA * (0.4 + 0.6 * wave);
+        const r = 0.7 + 0.2 * wave;
         ctx.fillStyle = `rgba(${CREAM}, ${a.toFixed(3)})`;
         ctx.beginPath();
         const px = topRight ? cssW - x * sx : x * sx;
