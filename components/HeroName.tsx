@@ -17,7 +17,7 @@ export default function HeroName() {
           <feColorMatrix
             in="soft"
             type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 5 -2.25"
             result="round"
           />
         </filter>
@@ -27,7 +27,7 @@ export default function HeroName() {
           <feColorMatrix
             in="soft"
             type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 5 -2.25"
             result="round"
           />
           <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="1" seed="8" result="drift" />
